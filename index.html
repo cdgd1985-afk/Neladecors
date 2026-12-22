@@ -3,30 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nela Decors — Simulador de Decoraciones de Eventos</title>
+  <title>Nela Decors — Studio de Diseño &amp; Cotización</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background: #faf8f5; color: #1f2937; overflow-x: hidden; }
-    .font-display { font-family: 'Playfair Display', serif; }
+    :root {
+      --gold: #b8925a;
+      --gold-light: #e7d5b9;
+      --cream: #f8f5f0;
+      --charcoal: #1e1b18;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top left, #fdfbf7 0%, #f3eee7 100%);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+    .font-serif-lux { font-family: 'Cormorant Garamond', serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(184, 146, 90, 0.18);
+      box-shadow: 0 10px 30px rgba(30, 27, 24, 0.05);
+    }
     .canvas-container {
       position: relative;
       width: 100%;
-      height: 520px;
+      height: 540px;
       overflow: hidden;
-      border-radius: 16px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(30, 27, 24, 0.14);
+      border: 1px solid rgba(184, 146, 90, 0.25);
       touch-action: none;
       background-size: cover;
       background-position: center;
-      transition: filter 0.3s ease;
+      transition: filter 0.35s ease;
     }
     .canvas-overlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      transition: background 0.3s ease;
+      transition: background 0.35s ease;
     }
     .deco-item {
       position: absolute;
@@ -43,46 +61,55 @@
       height: 100%;
       object-fit: contain;
       pointer-events: none;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18));
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,0.22));
     }
     .deco-item:active { cursor: grabbing; }
     .deco-item.selected {
-      outline: 2px dashed #c084fc;
-      outline-offset: 4px;
-      border-radius: 8px;
+      outline: 2px dashed var(--gold);
+      outline-offset: 6px;
+      border-radius: 10px;
     }
+    .btn-gold {
+      background: linear-gradient(135deg, #c5a065 0%, #a67c3e 100%);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(166, 124, 62, 0.28);
+    }
+    .btn-gold:hover { opacity: 0.95; transform: translateY(-1px); }
+    .catalog-scroll::-webkit-scrollbar { width: 5px; }
+    .catalog-scroll::-webkit-scrollbar-thumb { background: #d9cbb8; border-radius: 99px; }
     @media (max-width: 768px) {
-      .canvas-container { height: 380px; }
+      .canvas-container { height: 390px; }
     }
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; }
-      .print-only { display: block !important; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-white border-b border-stone-200 px-4 py-3 sticky top-0 z-30 no-print">
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-stone-200/80 px-4 sm:px-6 py-3 no-print">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-400 to-purple-500 flex items-center justify-center text-white font-display font-bold text-xl shadow">N</div>
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-full border border-[#c5a065]/50 bg-[#1e1b18] flex items-center justify-center text-[#e7d5b9] font-serif-lux font-bold text-2xl shadow-md">
+          N
+        </div>
         <div>
-          <h1 class="font-display text-xl font-bold text-stone-800 leading-tight">Nela Decors</h1>
-          <p class="text-xs text-stone-500">Simulador &amp; Cotizador de Eventos</p>
+          <h1 class="font-serif-lux text-2xl sm:text-3xl font-bold tracking-wide text-[#1e1b18] leading-none">Nela Decors</h1>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#9b7b4c] font-semibold mt-0.5">Event Design Studio</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openBudgetModal()" class="px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white text-sm font-semibold shadow hover:opacity-95 transition flex items-center gap-2">
-          <span>💰 Presupuesto</span>
-          <span id="headerTotal" class="bg-white/25 px-2 py-0.5 rounded-full text-xs">$0</span>
+        <button onclick="openBudgetModal()" class="btn-gold px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-2.5">
+          <span>Cotización</span>
+          <span id="headerTotal" class="bg-black/20 px-2.5 py-0.5 rounded-full text-xs font-bold">$0</span>
         </button>
-        <button onclick="exportPNG()" class="px-3 py-2 rounded-full bg-stone-800 text-white text-xs font-semibold hover:bg-stone-700 transition">
-          📷 Guardar Imagen
+        <button onclick="exportPNG()" class="px-4 py-2.5 rounded-full bg-[#1e1b18] text-white text-xs font-semibold hover:bg-stone-800 transition shadow-sm">
+          Descargar Diseño
         </button>
-        <button onclick="clearCanvas()" class="px-3 py-2 rounded-full border border-stone-300 text-stone-600 text-xs font-medium hover:bg-stone-100 transition">
+        <button onclick="clearCanvas()" class="px-3.5 py-2.5 rounded-full border border-stone-300 text-stone-600 text-xs font-medium hover:bg-stone-100 transition">
           Limpiar
         </button>
       </div>
@@ -90,119 +117,137 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 no-print">
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 no-print">
 
     <!-- Sidebar Library -->
-    <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-stone-200 shadow-sm p-4 flex flex-col max-h-[700px]">
-      <h2 class="font-semibold text-sm text-stone-800 mb-2">Plantillas Rápidas</h2>
-      <div class="grid grid-cols-1 gap-1.5 mb-3">
-        <button onclick="loadTemplate('boda')" class="text-left px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-medium transition">🌿 Boda en Jardín</button>
-        <button onclick="loadTemplate('glam')" class="text-left px-3 py-2 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-medium transition">👑 15 Años / Cumpleaños Glam</button>
-        <button onclick="loadTemplate('playa')" class="text-left px-3 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium transition">🌅 Fiesta en la Playa</button>
+    <aside class="lg:col-span-4 xl:col-span-3 glass-card rounded-2xl p-4 flex flex-col max-h-[730px]">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500">Ambientes Sugeridos</h2>
+      </div>
+      <div class="grid grid-cols-1 gap-1.5 mb-4">
+        <button onclick="loadTemplate('glam')" class="text-left px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-[#f7f1e7] border border-stone-200/80 hover:border-[#c5a065]/50 text-stone-800 text-xs font-semibold transition flex items-center justify-between">
+          <span>👑 Gala / 15 Años Glam</span>
+          <span class="text-[#9b7b4c] text-[10px]">Cargar</span>
+        </button>
+        <button onclick="loadTemplate('boda')" class="text-left px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-[#f7f1e7] border border-stone-200/80 hover:border-[#c5a065]/50 text-stone-800 text-xs font-semibold transition flex items-center justify-between">
+          <span>🌿 Boda en Jardín</span>
+          <span class="text-[#9b7b4c] text-[10px]">Cargar</span>
+        </button>
+        <button onclick="loadTemplate('playa')" class="text-left px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-[#f7f1e7] border border-stone-200/80 hover:border-[#c5a065]/50 text-stone-800 text-xs font-semibold transition flex items-center justify-between">
+          <span>🌅 Sunset en la Playa</span>
+          <span class="text-[#9b7b4c] text-[10px]">Cargar</span>
+        </button>
       </div>
 
-      <!-- Botón para subir fotos reales PNG de arcos/arreglos -->
-      <div class="mb-3">
-        <label class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer shadow-sm transition">
-          <span>📸 Subir arco o elemento PNG</span>
+      <!-- Botón para subir fotos reales PNG -->
+      <div class="mb-4 pb-4 border-b border-stone-200/80">
+        <label class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#1e1b18] hover:bg-stone-800 text-[#e7d5b9] text-xs font-semibold cursor-pointer shadow-sm transition">
+          <span>📸 Subir arco o foto PNG</span>
           <input type="file" accept="image/*" class="hidden" onchange="uploadCustomElement(event)" />
         </label>
-        <p class="text-[10px] text-stone-400 text-center mt-1">Usa fotos PNG sin fondo para un resultado real</p>
+        <p class="text-[10px] text-stone-400 text-center mt-1.5">Ideal con fondo transparente (PNG)</p>
       </div>
 
-      <h2 class="font-semibold text-sm text-stone-800 mb-2">Catálogo de Elementos</h2>
-      <div class="flex flex-wrap gap-1 mb-3" id="categoryTabs">
-        <button onclick="filterCategory('todos')" data-cat="todos" class="cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-800 text-white">Todos</button>
-        <button onclick="filterCategory('arcos')" data-cat="arcos" class="cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">Arcos &amp; Globos</button>
-        <button onclick="filterCategory('mobiliario')" data-cat="mobiliario" class="cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">Mesas &amp; Pedestales</button>
-        <button onclick="filterCategory('flores')" data-cat="flores" class="cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">Flores</button>
-        <button onclick="filterCategory('luces')" data-cat="luces" class="cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">Luces</button>
-        <button onclick="filterCategory('detalles')" data-cat="detalles" class="cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600">Detalles</button>
+      <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2">Catálogo</h2>
+      <div class="flex flex-wrap gap-1.5 mb-3" id="categoryTabs">
+        <button onclick="filterCategory('todos')" data-cat="todos" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1e1b18] text-white transition">Todos</button>
+        <button onclick="filterCategory('arcos')" data-cat="arcos" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Arcos</button>
+        <button onclick="filterCategory('mobiliario')" data-cat="mobiliario" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Mobiliario</button>
+        <button onclick="filterCategory('flores')" data-cat="flores" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Flores</button>
+        <button onclick="filterCategory('luces')" data-cat="luces" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Luces</button>
+        <button onclick="filterCategory('detalles')" data-cat="detalles" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Detalles</button>
       </div>
 
-      <div id="catalogGrid" class="grid grid-cols-2 gap-2 overflow-y-auto pr-1 flex-1"></div>
+      <div id="catalogGrid" class="catalog-scroll grid grid-cols-2 gap-2.5 overflow-y-auto pr-1 flex-1"></div>
     </aside>
 
     <!-- Canvas Area -->
-    <section class="lg:col-span-8 xl:col-span-9 flex flex-col gap-3">
-      <!-- Scene & Lighting Controls -->
-      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-stone-600">Escenario:</span>
-          <select id="sceneSelect" onchange="changeScene(this.value)" class="text-xs border border-stone-300 rounded-lg px-2 py-1.5 bg-white">
+    <section class="lg:col-span-8 xl:col-span-9 flex flex-col gap-3.5">
+      <!-- Scene & Lighting Bar -->
+      <div class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-[11px] uppercase tracking-wider font-bold text-stone-500">Escenario</span>
+          <select id="sceneSelect" onchange="changeScene(this.value)" class="text-xs font-medium border border-stone-200 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#c5a065]">
             <option value="salon">Salón Elegante</option>
             <option value="jardin">Jardín al Aire Libre</option>
             <option value="playa">Playa al Atardecer</option>
-            <option value="terraza">Terraza Moderna</option>
+            <option value="terraza">Terraza Nocturna</option>
           </select>
-          <label class="text-xs px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium cursor-pointer transition">
-            📁 Subir foto de fondo
+          <label class="text-xs px-3 py-1.5 rounded-lg bg-[#f7f1e7] hover:bg-[#efe5d4] text-[#7a5d32] font-semibold cursor-pointer transition border border-[#e7d5b9]">
+            📁 Foto del lugar
             <input type="file" accept="image/*" class="hidden" onchange="uploadCustomBg(event)" />
           </label>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-stone-600">Iluminación:</span>
-          <select id="themeSelect" onchange="changeTheme(this.value)" class="text-xs border border-stone-300 rounded-lg px-2 py-1.5 bg-white">
-            <option value="natural">Natural</option>
-            <option value="calido">Cálido / Dorado</option>
-            <option value="romantico">Romántico / Rosa</option>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-[11px] uppercase tracking-wider font-bold text-stone-500">Iluminación</span>
+          <select id="themeSelect" onchange="changeTheme(this.value)" class="text-xs font-medium border border-stone-200 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#c5a065]">
+            <option value="natural">Luz Natural</option>
+            <option value="calido">Dorado Cálido</option>
+            <option value="romantico">Romántico</option>
             <option value="noche">Gala Nocturna</option>
           </select>
         </div>
       </div>
 
-      <!-- Canvas -->
+      <!-- Canvas Stage -->
       <div id="stage" class="canvas-container" onclick="deselectAll(event)">
         <div id="stageOverlay" class="canvas-overlay"></div>
-        <div id="watermark" class="absolute bottom-2 right-3 text-[11px] font-semibold text-white/80 drop-shadow pointer-events-none">
+        <div id="watermark" class="absolute bottom-3 right-4 px-3 py-1 rounded-full bg-black/35 backdrop-blur-sm text-[11px] tracking-wide font-medium text-white/95 pointer-events-none">
           Nela Decors · 941-225-1986 · neladecors.com
         </div>
       </div>
 
       <!-- Selected Item Toolbar -->
-      <div id="itemToolbar" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-3 flex flex-wrap items-center justify-between gap-2 opacity-50 pointer-events-none transition">
-        <div class="text-xs font-semibold text-stone-700" id="selectedLabel">Selecciona un elemento en el lienzo</div>
+      <div id="itemToolbar" class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 opacity-50 pointer-events-none transition">
+        <div class="text-xs font-semibold text-stone-800 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#c5a065]"></span>
+          <span id="selectedLabel">Toca un elemento para editarlo</span>
+        </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="scaleSelected(1.15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">+ Tamaño</button>
-          <button onclick="scaleSelected(0.85)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">− Tamaño</button>
-          <button onclick="rotateSelected(-15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">↺ Rotar</button>
-          <button onclick="rotateSelected(15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">↻ Rotar</button>
-          <button onclick="layerSelected(1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">⬆ Frente</button>
-          <button onclick="layerSelected(-1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">⬇ Atrás</button>
-          <button onclick="duplicateSelected()" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-medium">Duplicar</button>
-          <button onclick="deleteSelected()" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium">Eliminar</button>
+          <button onclick="scaleSelected(1.15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">+ Tamaño</button>
+          <button onclick="scaleSelected(0.85)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">− Tamaño</button>
+          <button onclick="rotateSelected(-15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">↺</button>
+          <button onclick="rotateSelected(15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">↻</button>
+          <button onclick="layerSelected(1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">⬆ Frente</button>
+          <button onclick="layerSelected(-1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">⬇ Atrás</button>
+          <button onclick="duplicateSelected()" class="px-2.5 py-1.5 rounded-lg bg-[#f7f1e7] hover:bg-[#efe5d4] text-[#7a5d32] text-xs font-semibold">Duplicar</button>
+          <button onclick="deleteSelected()" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">Eliminar</button>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-stone-200 py-3 px-4 text-center text-xs text-stone-500 no-print">
-    <strong class="text-stone-700">Nela Decors</strong> · Tel/WhatsApp: <a href="https://wa.me/19412251986" target="_blank" class="text-rose-600 font-semibold hover:underline">941-225-1986</a> · <a href="https://neladecors.com" target="_blank" class="hover:underline">neladecors.com</a>
+  <footer class="bg-white/80 border-t border-stone-200/80 py-3.5 px-4 text-center text-xs text-stone-500 no-print">
+    <span class="font-serif-lux text-base font-bold text-stone-800 mr-1">Nela Decors</span> ·
+    Tel/WhatsApp: <a href="https://wa.me/19412251986" target="_blank" class="text-[#9b7b4c] font-semibold hover:underline">941-225-1986</a> ·
+    <a href="https://neladecors.com" target="_blank" class="hover:underline">neladecors.com</a>
   </footer>
 
   <!-- Budget Modal -->
-  <div id="budgetModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="px-5 py-4 bg-gradient-to-r from-rose-500 to-purple-600 text-white flex justify-between items-center">
+  <div id="budgetModal" class="fixed inset-0 bg-black/55 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-[#e7d5b9]">
+      <div class="px-6 py-5 bg-[#1e1b18] text-white flex justify-between items-center">
         <div>
-          <h3 class="font-display text-xl font-bold">Cotización Estimada</h3>
-          <p class="text-xs text-white/85">Nela Decors · 941-225-1986 · neladecors.com</p>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#e7d5b9] font-semibold">Nela Decors</p>
+          <h3 class="font-serif-lux text-3xl font-bold leading-tight">Cotización Estimada</h3>
         </div>
-        <button onclick="closeBudgetModal()" class="text-white/90 hover:text-white text-2xl leading-none">&times;</button>
+        <button onclick="closeBudgetModal()" class="text-white/70 hover:text-white text-3xl leading-none">&times;</button>
       </div>
-      <div class="p-5 overflow-y-auto flex-1">
-        <div id="budgetList" class="space-y-2 text-sm"></div>
-        <div class="border-t border-stone-200 mt-4 pt-3 flex justify-between items-center">
-          <span class="font-semibold text-stone-700">Total Estimado:</span>
-          <span id="modalTotal" class="font-display text-2xl font-bold text-rose-600">$0</span>
+      <div class="p-6 overflow-y-auto flex-1">
+        <div id="budgetList" class="space-y-1 text-sm"></div>
+        <div class="border-t border-stone-200 mt-5 pt-4 flex justify-between items-baseline">
+          <span class="text-xs uppercase tracking-widest font-bold text-stone-500">Total Estimado</span>
+          <span id="modalTotal" class="font-serif-lux text-4xl font-bold text-[#9b7b4c]">$0</span>
         </div>
-        <p class="text-[11px] text-stone-400 mt-2">*Los precios son estimados referenciales. La cotización final se confirma por WhatsApp según fecha, lugar y personalización.</p>
+        <p class="text-[11px] text-stone-400 mt-3 leading-relaxed">
+          *Los valores mostrados son referenciales. La cotización final se confirma vía WhatsApp según fecha, ubicación y personalización del montaje.
+        </p>
       </div>
-      <div class="px-5 py-3 bg-stone-50 border-t border-stone-200 flex flex-wrap gap-2 justify-end no-print">
-        <button onclick="window.print()" class="px-4 py-2 rounded-full border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100">🖨️ Imprimir</button>
-        <a id="whatsappBtn" href="https://wa.me/19412251986" target="_blank" class="px-5 py-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+      <div class="px-6 py-4 bg-[#f8f5f0] border-t border-stone-200 flex flex-wrap gap-2.5 justify-end no-print">
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-full border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-white transition">🖨️ Imprimir / PDF</button>
+        <a id="whatsappBtn" href="https://wa.me/19412251986" target="_blank" class="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-2 shadow-md transition">
           <span>💬 Enviar por WhatsApp</span>
         </a>
       </div>
@@ -211,33 +256,31 @@
 
   <script>
     const SCENES = {
-      salon: 'linear-gradient(180deg, #ede9fe 0%, #f5f0eb 60%, #d6ccc2 60%, #b8aba0 100%)',
-      jardin: 'linear-gradient(180deg, #bae6fd 0%, #e0f2fe 50%, #4d7c0f 50%, #365314 100%)',
-      playa: 'linear-gradient(180deg, #fdba74 0%, #fbcfe8 42%, #0284c7 42%, #0369a1 58%, #fde68a 58%, #eab308 100%)',
-      terraza: 'linear-gradient(180deg, #1e293b 0%, #334155 55%, #57534e 55%, #292524 100%)'
+      salon: 'radial-gradient(ellipse at 50% 25%, #fdfaf5 0%, #ede4d6 58%, #cbbba3 62%, #b09e84 100%)',
+      jardin: 'linear-gradient(180deg, #cde8f6 0%, #eef7fb 46%, #567d38 50%, #375320 100%)',
+      playa: 'linear-gradient(180deg, #f7c59f 0%, #f5dce0 38%, #1e7a9c 42%, #135a78 58%, #e9d29d 61%, #cfa963 100%)',
+      terraza: 'radial-gradient(ellipse at 50% 20%, #3b4252 0%, #1e2430 56%, #453f3c 59%, #262220 100%)'
     };
 
     const THEMES = {
       natural: { filter: 'none', overlay: 'rgba(0,0,0,0)' },
-      calido: { filter: 'sepia(0.18) saturate(1.15)', overlay: 'rgba(251, 191, 36, 0.12)' },
-      romantico: { filter: 'contrast(1.03) saturate(1.1)', overlay: 'rgba(244, 114, 182, 0.14)' },
-      noche: { filter: 'brightness(0.82) contrast(1.1)', overlay: 'rgba(30, 27, 75, 0.25)' }
+      calido: { filter: 'sepia(0.14) saturate(1.12)', overlay: 'rgba(217, 169, 98, 0.12)' },
+      romantico: { filter: 'contrast(1.03) saturate(1.08)', overlay: 'rgba(244, 154, 182, 0.12)' },
+      noche: { filter: 'brightness(0.84) contrast(1.1)', overlay: 'rgba(24, 22, 48, 0.25)' }
     };
 
-    // Si subes a GitHub un archivo con el nombre en "img" (ej: arco-globos.png), se usará la foto real automáticamente.
-    // Si aún no existe la foto en GitHub, se mostrará el dibujo SVG de respaldo.
     const CATALOG = [
-      { id: 'arco_globos', name: 'Arco de Globos', cat: 'arcos', price: 180, size: 170, img: 'arco-globos.png', svg: '<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="30" cy="85" r="14" fill="#f472b6"/><circle cx="24" cy="65" r="12" fill="#fbcfe8"/><circle cx="30" cy="46" r="14" fill="#fbbf24"/><circle cx="44" cy="30" r="15" fill="#f472b6"/><circle cx="62" cy="24" r="14" fill="#fff"/><circle cx="80" cy="30" r="15" fill="#c084fc"/><circle cx="94" cy="46" r="13" fill="#fbcfe8"/><circle cx="98" cy="66" r="14" fill="#fbbf24"/><circle cx="92" cy="86" r="14" fill="#f472b6"/></svg>' },
-      { id: 'arco_dorado', name: 'Arco Circular Dorado', cat: 'arcos', price: 120, size: 165, img: 'arco-dorado.png', svg: '<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="46" fill="none" stroke="#d97706" stroke-width="5"/><line x1="28" y1="106" x2="92" y2="106" stroke="#b45309" stroke-width="6" stroke-linecap="round"/></svg>' },
-      { id: 'panel_fondo', name: 'Backdrop Redondo', cat: 'arcos', price: 140, size: 170, img: 'backdrop-redondo.png', svg: '<svg viewBox="0 0 120 120" class="w-full h-full"><rect x="20" y="15" width="80" height="92" rx="40" fill="#fce7f3" stroke="#ec4899" stroke-width="3"/></svg>' },
-      { id: 'pedestal_blanco', name: 'Pedestal Cilíndrico', cat: 'mobiliario', price: 45, size: 80, img: 'pedestal-blanco.png', svg: '<svg viewBox="0 0 80 120" class="w-full h-full"><ellipse cx="40" cy="22" rx="26" ry="8" fill="#ffffff" stroke="#d6d3d1"/><rect x="14" y="22" width="52" height="80" fill="#f5f5f4" stroke="#d6d3d1"/><ellipse cx="40" cy="102" rx="26" ry="8" fill="#e7e5e4" stroke="#d6d3d1"/></svg>' },
-      { id: 'pedestal_rosa', name: 'Pedestal Rosa', cat: 'mobiliario', price: 50, size: 75, img: 'pedestal-rosa.png', svg: '<svg viewBox="0 0 80 120" class="w-full h-full"><ellipse cx="40" cy="22" rx="24" ry="8" fill="#fbcfe8" stroke="#f472b6"/><rect x="16" y="22" width="48" height="78" fill="#f9a8d4" stroke="#ec4899"/><ellipse cx="40" cy="100" rx="24" ry="8" fill="#f472b6"/></svg>' },
-      { id: 'mesa_dulces', name: 'Mesa de Dulces', cat: 'mobiliario', price: 95, size: 150, img: 'mesa-dulces.png', svg: '<svg viewBox="0 0 140 90" class="w-full h-full"><rect x="10" y="25" width="120" height="10" rx="3" fill="#fff" stroke="#a8a29e"/><rect x="16" y="35" width="108" height="45" fill="#fdf2f8" stroke="#e5e7eb"/><line x1="25" y1="35" x2="25" y2="80" stroke="#f9a8d4" stroke-width="2"/><line x1="115" y1="35" x2="115" y2="80" stroke="#f9a8d4" stroke-width="2"/></svg>' },
-      { id: 'silla_gold', name: 'Silla Tiffany Dorada', cat: 'mobiliario', price: 12, size: 75, img: 'silla-dorada.png', svg: '<svg viewBox="0 0 80 100" class="w-full h-full"><rect x="20" y="15" width="40" height="42" rx="4" fill="none" stroke="#d97706" stroke-width="4"/><line x1="30" y1="15" x2="30" y2="57" stroke="#d97706" stroke-width="2"/><line x1="40" y1="15" x2="40" y2="57" stroke="#d97706" stroke-width="2"/><line x1="50" y1="15" x2="50" y2="57" stroke="#d97706" stroke-width="2"/><rect x="18" y="55" width="44" height="8" rx="2" fill="#fef3c7" stroke="#b45309"/><line x1="22" y1="63" x2="20" y2="92" stroke="#d97706" stroke-width="4"/><line x1="58" y1="63" x2="60" y2="92" stroke="#d97706" stroke-width="4"/></svg>' },
-      { id: 'arreglo_floral', name: 'Arreglo Floral', cat: 'flores', price: 65, size: 95, img: 'arreglo-floral.png', svg: '<svg viewBox="0 0 100 80" class="w-full h-full"><circle cx="30" cy="48" r="16" fill="#22c55e"/><circle cx="70" cy="48" r="16" fill="#16a34a"/><circle cx="50" cy="36" r="18" fill="#15803d"/><circle cx="36" cy="38" r="11" fill="#fb7185"/><circle cx="52" cy="28" r="12" fill="#fff1f2"/><circle cx="66" cy="40" r="10" fill="#f43f5e"/><circle cx="50" cy="46" r="10" fill="#fde047"/></svg>' },
+      { id: 'arco_globos', name: 'Arco de Globos', cat: 'arcos', price: 180, size: 175, img: 'arco-globos.png', svg: '<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="30" cy="85" r="14" fill="#e8b4bc"/><circle cx="24" cy="65" r="12" fill="#f7e2e4"/><circle cx="30" cy="46" r="14" fill="#d4af37"/><circle cx="44" cy="30" r="15" fill="#e8b4bc"/><circle cx="62" cy="24" r="14" fill="#fffaf5"/><circle cx="80" cy="30" r="15" fill="#c5a065"/><circle cx="94" cy="46" r="13" fill="#f7e2e4"/><circle cx="98" cy="66" r="14" fill="#d4af37"/><circle cx="92" cy="86" r="14" fill="#e8b4bc"/></svg>' },
+      { id: 'arco_dorado', name: 'Arco Circular Dorado', cat: 'arcos', price: 120, size: 165, img: 'arco-dorado.png', svg: '<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="46" fill="none" stroke="#c5a065" stroke-width="5"/><line x1="28" y1="106" x2="92" y2="106" stroke="#9b7b4c" stroke-width="6" stroke-linecap="round"/></svg>' },
+      { id: 'panel_fondo', name: 'Backdrop Redondo', cat: 'arcos', price: 140, size: 170, img: 'backdrop-redondo.png', svg: '<svg viewBox="0 0 120 120" class="w-full h-full"><rect x="20" y="15" width="80" height="92" rx="40" fill="#fbf5ec" stroke="#c5a065" stroke-width="3"/></svg>' },
+      { id: 'pedestal_blanco', name: 'Pedestal Cilíndrico', cat: 'mobiliario', price: 45, size: 80, img: 'pedestal-blanco.png', svg: '<svg viewBox="0 0 80 120" class="w-full h-full"><ellipse cx="40" cy="22" rx="26" ry="8" fill="#ffffff" stroke="#d6d3d1"/><rect x="14" y="22" width="52" height="80" fill="#f8f6f2" stroke="#d6d3d1"/><ellipse cx="40" cy="102" rx="26" ry="8" fill="#e7e2d9" stroke="#d6d3d1"/></svg>' },
+      { id: 'pedestal_rosa', name: 'Pedestal Rosa', cat: 'mobiliario', price: 50, size: 75, img: 'pedestal-rosa.png', svg: '<svg viewBox="0 0 80 120" class="w-full h-full"><ellipse cx="40" cy="22" rx="24" ry="8" fill="#f5d9dd" stroke="#d89aa5"/><rect x="16" y="22" width="48" height="78" fill="#ecc0c8" stroke="#d89aa5"/><ellipse cx="40" cy="100" rx="24" ry="8" fill="#d89aa5"/></svg>' },
+      { id: 'mesa_dulces', name: 'Mesa de Dulces', cat: 'mobiliario', price: 95, size: 150, img: 'mesa-dulces.png', svg: '<svg viewBox="0 0 140 90" class="w-full h-full"><rect x="10" y="25" width="120" height="10" rx="3" fill="#fff" stroke="#a8a29e"/><rect x="16" y="35" width="108" height="45" fill="#fbf5ec" stroke="#c5a065"/><line x1="25" y1="35" x2="25" y2="80" stroke="#c5a065" stroke-width="2"/><line x1="115" y1="35" x2="115" y2="80" stroke="#c5a065" stroke-width="2"/></svg>' },
+      { id: 'silla_gold', name: 'Silla Tiffany Dorada', cat: 'mobiliario', price: 12, size: 75, img: 'silla-dorada.png', svg: '<svg viewBox="0 0 80 100" class="w-full h-full"><rect x="20" y="15" width="40" height="42" rx="4" fill="none" stroke="#b8925a" stroke-width="4"/><line x1="30" y1="15" x2="30" y2="57" stroke="#b8925a" stroke-width="2"/><line x1="40" y1="15" x2="40" y2="57" stroke="#b8925a" stroke-width="2"/><line x1="50" y1="15" x2="50" y2="57" stroke="#b8925a" stroke-width="2"/><rect x="18" y="55" width="44" height="8" rx="2" fill="#f7f1e7" stroke="#9b7b4c"/><line x1="22" y1="63" x2="20" y2="92" stroke="#b8925a" stroke-width="4"/><line x1="58" y1="63" x2="60" y2="92" stroke="#b8925a" stroke-width="4"/></svg>' },
+      { id: 'arreglo_floral', name: 'Arreglo Floral', cat: 'flores', price: 65, size: 95, img: 'arreglo-floral.png', svg: '<svg viewBox="0 0 100 80" class="w-full h-full"><circle cx="30" cy="48" r="16" fill="#4c6b42"/><circle cx="70" cy="48" r="16" fill="#3a5532"/><circle cx="50" cy="36" r="18" fill="#5c7e51"/><circle cx="36" cy="38" r="11" fill="#e8b4bc"/><circle cx="52" cy="28" r="12" fill="#fffaf5"/><circle cx="66" cy="40" r="10" fill="#d89aa5"/><circle cx="50" cy="46" r="10" fill="#f4e0c2"/></svg>' },
       { id: 'guirnalda_luces', name: 'Cortina de Luces', cat: 'luces', price: 55, size: 170, img: 'guirnalda-luces.png', svg: '<svg viewBox="0 0 140 80" class="w-full h-full"><path d="M5,12 Q70,38 135,12" fill="none" stroke="#44403c" stroke-width="2"/><circle cx="20" cy="18" r="5" fill="#fef08a"/><circle cx="45" cy="25" r="5" fill="#fef08a"/><circle cx="70" cy="27" r="5" fill="#fef08a"/><circle cx="95" cy="25" r="5" fill="#fef08a"/><circle cx="120" cy="18" r="5" fill="#fef08a"/></svg>' },
-      { id: 'pastel', name: 'Torta de Celebración', cat: 'detalles', price: 85, size: 70, img: 'pastel.png', svg: '<svg viewBox="0 0 90 90" class="w-full h-full"><rect x="15" y="55" width="60" height="25" rx="3" fill="#fff" stroke="#f472b6" stroke-width="2"/><rect x="24" y="34" width="42" height="21" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/><rect x="34" y="18" width="22" height="16" rx="2" fill="#fff" stroke="#fbbf24" stroke-width="2"/><circle cx="45" cy="12" r="4" fill="#ef4444"/></svg>' },
-      { id: 'letrero_neon', name: 'Letrero Happy Bday', cat: 'detalles', price: 45, size: 110, img: 'letrero-neon.png', svg: '<svg viewBox="0 0 140 50" class="w-full h-full"><rect x="5" y="5" width="130" height="40" rx="8" fill="#fdf2f8" fill-opacity="0.7" stroke="#ec4899" stroke-width="2"/><text x="70" y="31" text-anchor="middle" font-family="Playfair Display, serif" font-size="16" font-weight="bold" fill="#db2777">Happy Birthday</text></svg>' }
+      { id: 'pastel', name: 'Torta de Celebración', cat: 'detalles', price: 85, size: 70, img: 'pastel.png', svg: '<svg viewBox="0 0 90 90" class="w-full h-full"><rect x="15" y="55" width="60" height="25" rx="3" fill="#fff" stroke="#c5a065" stroke-width="2"/><rect x="24" y="34" width="42" height="21" rx="3" fill="#fbf5ec" stroke="#c5a065" stroke-width="2"/><rect x="34" y="18" width="22" height="16" rx="2" fill="#fff" stroke="#d4af37" stroke-width="2"/><circle cx="45" cy="12" r="4" fill="#d89aa5"/></svg>' },
+      { id: 'letrero_neon', name: 'Letrero Happy Bday', cat: 'detalles', price: 45, size: 115, img: 'letrero-neon.png', svg: '<svg viewBox="0 0 140 50" class="w-full h-full"><rect x="5" y="5" width="130" height="40" rx="8" fill="#1e1b18" fill-opacity="0.78" stroke="#c5a065" stroke-width="2"/><text x="70" y="31" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="18" font-weight="bold" fill="#f5e6cc">Happy Birthday</text></svg>' }
     ];
 
     let items = [];
@@ -275,14 +318,8 @@
         const price = parseFloat(priceStr) || 0;
         const customId = 'custom_' + Date.now();
         CATALOG.unshift({
-          id: customId,
-          name: name,
-          cat: 'arcos',
-          price: price,
-          size: 170,
-          img: e.target.result,
-          isDataUrl: true,
-          svg: ''
+          id: customId, name: name, cat: 'arcos', price: price, size: 170,
+          img: e.target.result, isDataUrl: true, svg: ''
         });
         renderCatalog();
         addItem(customId);
@@ -301,8 +338,8 @@
       currentCategory = cat;
       document.querySelectorAll('.cat-tab').forEach(function(btn) {
         btn.className = btn.dataset.cat === cat
-          ? 'cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-800 text-white'
-          : 'cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600';
+          ? 'cat-tab px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1e1b18] text-white transition'
+          : 'cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition';
       });
       renderCatalog();
     }
@@ -322,10 +359,10 @@
       const grid = document.getElementById('catalogGrid');
       const filtered = currentCategory === 'todos' ? CATALOG : CATALOG.filter(function(i) { return i.cat === currentCategory; });
       grid.innerHTML = filtered.map(function(item) {
-        return '<button onclick="addItem(\'' + item.id + '\')" class="p-2 rounded-xl border border-stone-200 hover:border-rose-400 hover:bg-rose-50/40 transition flex flex-col items-center text-center gap-1">' +
+        return '<button onclick="addItem(\'' + item.id + '\')" class="p-2.5 rounded-xl bg-white border border-stone-200/80 hover:border-[#c5a065] hover:shadow-md transition flex flex-col items-center text-center gap-1">' +
           '<div class="w-14 h-14 flex items-center justify-center">' + getVisualMarkup(item) + '</div>' +
-          '<span class="text-[11px] font-medium text-stone-700 leading-tight">' + item.name + '</span>' +
-          '<span class="text-[10px] font-semibold text-rose-600">$' + item.price + '</span>' +
+          '<span class="text-[11px] font-semibold text-stone-800 leading-tight">' + item.name + '</span>' +
+          '<span class="text-[10px] font-bold text-[#9b7b4c]">$' + item.price + '</span>' +
         '</button>';
       }).join('');
     }
@@ -391,7 +428,7 @@
       const item = items.find(function(i) { return i.id === id; });
       const toolbar = document.getElementById('itemToolbar');
       if (item) {
-        document.getElementById('selectedLabel').textContent = item.name + ' ($' + item.price + ')';
+        document.getElementById('selectedLabel').textContent = item.name + ' · $' + item.price;
         toolbar.classList.remove('opacity-50', 'pointer-events-none');
       }
     }
@@ -400,7 +437,7 @@
       if (e.target.id === 'stage') {
         selectedId = null;
         document.querySelectorAll('.deco-item').forEach(function(el) { el.classList.remove('selected'); });
-        document.getElementById('selectedLabel').textContent = 'Selecciona un elemento en el lienzo';
+        document.getElementById('selectedLabel').textContent = 'Toca un elemento para editarlo';
         document.getElementById('itemToolbar').classList.add('opacity-50', 'pointer-events-none');
       }
     }
@@ -438,7 +475,7 @@
       if (el) el.remove();
       items = items.filter(function(i) { return i.id !== selectedId; });
       selectedId = null;
-      document.getElementById('selectedLabel').textContent = 'Selecciona un elemento en el lienzo';
+      document.getElementById('selectedLabel').textContent = 'Toca un elemento para editarlo';
       document.getElementById('itemToolbar').classList.add('opacity-50', 'pointer-events-none');
       updateTotals();
     }
@@ -459,26 +496,26 @@
       const cx = stage.clientWidth / 2;
       if (name === 'glam') {
         changeScene('salon');
-        changeTheme('romantico');
+        changeTheme('calido');
         document.getElementById('sceneSelect').value = 'salon';
-        document.getElementById('themeSelect').value = 'romantico';
+        document.getElementById('themeSelect').value = 'calido';
         addItem('panel_fondo', cx - 85, 80, 1.15);
         addItem('arco_globos', cx - 105, 65, 1.25);
-        addItem('letrero_neon', cx - 55, 120, 1);
-        addItem('pedestal_rosa', cx - 95, 220, 1.1);
-        addItem('pedestal_blanco', cx - 10, 210, 1.25);
-        addItem('pastel', cx - 5, 155, 0.9);
-        addItem('arreglo_floral', cx + 45, 235, 0.95);
+        addItem('letrero_neon', cx - 55, 125, 1);
+        addItem('pedestal_rosa', cx - 95, 225, 1.1);
+        addItem('pedestal_blanco', cx - 10, 215, 1.25);
+        addItem('pastel', cx - 5, 160, 0.9);
+        addItem('arreglo_floral', cx + 45, 240, 0.95);
       } else if (name === 'boda') {
         changeScene('jardin');
-        changeTheme('calido');
+        changeTheme('natural');
         document.getElementById('sceneSelect').value = 'jardin';
-        document.getElementById('themeSelect').value = 'calido';
+        document.getElementById('themeSelect').value = 'natural';
         addItem('arco_dorado', cx - 85, 85, 1.3);
         addItem('arreglo_floral', cx - 105, 95, 1);
-        addItem('arreglo_floral', cx + 15, 220, 1);
-        addItem('silla_gold', cx - 155, 235, 1);
-        addItem('silla_gold', cx + 80, 235, 1);
+        addItem('arreglo_floral', cx + 15, 225, 1);
+        addItem('silla_gold', cx - 155, 240, 1);
+        addItem('silla_gold', cx + 80, 240, 1);
       } else if (name === 'playa') {
         changeScene('playa');
         changeTheme('calido');
@@ -486,8 +523,8 @@
         document.getElementById('themeSelect').value = 'calido';
         addItem('guirnalda_luces', cx - 85, 35, 1.4);
         addItem('arco_dorado', cx - 80, 100, 1.15);
-        addItem('mesa_dulces', cx - 75, 215, 1.1);
-        addItem('arreglo_floral', cx - 125, 235, 0.9);
+        addItem('mesa_dulces', cx - 75, 220, 1.1);
+        addItem('arreglo_floral', cx - 125, 240, 0.9);
       }
       deselectAll({ target: { id: 'stage' } });
     }
@@ -506,18 +543,18 @@
       });
       const entries = Object.entries(grouped);
       let total = 0;
-      let waText = 'Hola Nela Decors, quiero cotizar la siguiente decoración de mi evento:%0A%0A';
+      let waText = 'Hola Nela Decors, me gustaría cotizar este diseño para mi evento:%0A%0A';
       if (entries.length === 0) {
-        list.innerHTML = '<p class="text-stone-500 text-center py-4">Aún no has agregado elementos al escenario.</p>';
-        waText = 'Hola Nela Decors, quiero cotizar una decoración para mi evento.';
+        list.innerHTML = '<p class="text-stone-500 text-center py-6">Aún no has agregado elementos al escenario.</p>';
+        waText = 'Hola Nela Decors, me gustaría cotizar una decoración para mi evento.';
       } else {
         list.innerHTML = entries.map(function(entry) {
           const name = entry[0], data = entry[1], sub = data.qty * data.price;
           total += sub;
           waText += '• ' + data.qty + 'x ' + encodeURIComponent(name) + ' — $' + sub + '%0A';
-          return '<div class="flex justify-between items-center py-1.5 border-b border-stone-100">' +
-            '<span class="text-stone-700">' + data.qty + 'x ' + name + '</span>' +
-            '<span class="font-semibold text-stone-800">$' + sub + '</span>' +
+          return '<div class="flex justify-between items-center py-2.5 border-b border-stone-100">' +
+            '<span class="text-stone-700 font-medium">' + data.qty + 'x ' + name + '</span>' +
+            '<span class="font-bold text-stone-900">$' + sub + '</span>' +
           '</div>';
         }).join('');
         waText += '%0ATotal estimado: $' + total;
@@ -539,7 +576,7 @@
       deselectAll({ target: { id: 'stage' } });
       html2canvas(document.getElementById('stage'), { useCORS: true, scale: 2 }).then(function(canvas) {
         const link = document.createElement('a');
-        link.download = 'NelaDecors-Simulacion.png';
+        link.download = 'NelaDecors-Diseno.png';
         link.href = canvas.toDataURL('image/png');
         link.click();
       });
