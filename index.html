@@ -155,4 +155,342 @@
           <button onclick="layerSelected(1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">⬆ Frente</button>
           <button onclick="layerSelected(-1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">⬇ Atrás</button>
           <button onclick="duplicateSelected()" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-medium">Duplicar</button>
-          <button onclick="deleteSelected()" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700
+          <button onclick="deleteSelected()" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium">Eliminar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 py-3 px-4 text-center text-xs text-stone-500 no-print">
+    <strong class="text-stone-700">Nela Decors</strong> · Tel/WhatsApp: <a href="https://wa.me/19412251986" target="_blank" class="text-rose-600 font-semibold hover:underline">941-225-1986</a> · <a href="https://neladecors.com" target="_blank" class="hover:underline">neladecors.com</a>
+  </footer>
+
+  <!-- Budget Modal -->
+  <div id="budgetModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 bg-gradient-to-r from-rose-500 to-purple-600 text-white flex justify-between items-center">
+        <div>
+          <h3 class="font-display text-xl font-bold">Cotización Estimada</h3>
+          <p class="text-xs text-white/85">Nela Decors · 941-225-1986 · neladecors.com</p>
+        </div>
+        <button onclick="closeBudgetModal()" class="text-white/90 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1">
+        <div id="budgetList" class="space-y-2 text-sm"></div>
+        <div class="border-t border-stone-200 mt-4 pt-3 flex justify-between items-center">
+          <span class="font-semibold text-stone-700">Total Estimado:</span>
+          <span id="modalTotal" class="font-display text-2xl font-bold text-rose-600">$0</span>
+        </div>
+        <p class="text-[11px] text-stone-400 mt-2">*Los precios son estimados referenciales. La cotización final se confirma por WhatsApp según fecha, lugar y personalización.</p>
+      </div>
+      <div class="px-5 py-3 bg-stone-50 border-t border-stone-200 flex flex-wrap gap-2 justify-end no-print">
+        <button onclick="window.print()" class="px-4 py-2 rounded-full border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100">🖨️ Imprimir</button>
+        <a id="whatsappBtn" href="https://wa.me/19412251986" target="_blank" class="px-5 py-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+          <span>💬 Enviar por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = {
+      salon: 'linear-gradient(180deg, #ede9fe 0%, #f5f0eb 60%, #d6ccc2 60%, #b8aba0 100%)',
+      jardin: 'linear-gradient(180deg, #bae6fd 0%, #e0f2fe 50%, #4d7c0f 50%, #365314 100%)',
+      playa: 'linear-gradient(180deg, #fdba74 0%, #fbcfe8 42%, #0284c7 42%, #0369a1 58%, #fde68a 58%, #eab308 100%)',
+      terraza: 'linear-gradient(180deg, #1e293b 0%, #334155 55%, #57534e 55%, #292524 100%)'
+    };
+
+    const THEMES = {
+      natural: { filter: 'none', overlay: 'rgba(0,0,0,0)' },
+      calido: { filter: 'sepia(0.18) saturate(1.15)', overlay: 'rgba(251, 191, 36, 0.12)' },
+      romantico: { filter: 'contrast(1.03) saturate(1.1)', overlay: 'rgba(244, 114, 182, 0.14)' },
+      noche: { filter: 'brightness(0.82) contrast(1.1)', overlay: 'rgba(30, 27, 75, 0.25)' }
+    };
+
+    const CATALOG = [
+      { id: 'arco_globos', name: 'Arco de Globos', cat: 'arcos', price: 180, size: 170, svg: '<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="30" cy="85" r="14" fill="#f472b6"/><circle cx="24" cy="65" r="12" fill="#fbcfe8"/><circle cx="30" cy="46" r="14" fill="#fbbf24"/><circle cx="44" cy="30" r="15" fill="#f472b6"/><circle cx="62" cy="24" r="14" fill="#fff"/><circle cx="80" cy="30" r="15" fill="#c084fc"/><circle cx="94" cy="46" r="13" fill="#fbcfe8"/><circle cx="98" cy="66" r="14" fill="#fbbf24"/><circle cx="92" cy="86" r="14" fill="#f472b6"/></svg>' },
+      { id: 'arco_dorado', name: 'Arco Circular Dorado', cat: 'arcos', price: 120, size: 165, svg: '<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="46" fill="none" stroke="#d97706" stroke-width="5"/><line x1="28" y1="106" x2="92" y2="106" stroke="#b45309" stroke-width="6" stroke-linecap="round"/></svg>' },
+      { id: 'panel_fondo', name: 'Backdrop Redondo', cat: 'arcos', price: 140, size: 170, svg: '<svg viewBox="0 0 120 120" class="w-full h-full"><rect x="20" y="15" width="80" height="92" rx="40" fill="#fce7f3" stroke="#ec4899" stroke-width="3"/></svg>' },
+      { id: 'pedestal_blanco', name: 'Pedestal Cilíndrico', cat: 'mobiliario', price: 45, size: 80, svg: '<svg viewBox="0 0 80 120" class="w-full h-full"><ellipse cx="40" cy="22" rx="26" ry="8" fill="#ffffff" stroke="#d6d3d1"/><rect x="14" y="22" width="52" height="80" fill="#f5f5f4" stroke="#d6d3d1"/><ellipse cx="40" cy="102" rx="26" ry="8" fill="#e7e5e4" stroke="#d6d3d1"/></svg>' },
+      { id: 'pedestal_rosa', name: 'Pedestal Rosa', cat: 'mobiliario', price: 50, size: 75, svg: '<svg viewBox="0 0 80 120" class="w-full h-full"><ellipse cx="40" cy="22" rx="24" ry="8" fill="#fbcfe8" stroke="#f472b6"/><rect x="16" y="22" width="48" height="78" fill="#f9a8d4" stroke="#ec4899"/><ellipse cx="40" cy="100" rx="24" ry="8" fill="#f472b6"/></svg>' },
+      { id: 'mesa_dulces', name: 'Mesa de Dulces', cat: 'mobiliario', price: 95, size: 150, svg: '<svg viewBox="0 0 140 90" class="w-full h-full"><rect x="10" y="25" width="120" height="10" rx="3" fill="#fff" stroke="#a8a29e"/><rect x="16" y="35" width="108" height="45" fill="#fdf2f8" stroke="#e5e7eb"/><line x1="25" y1="35" x2="25" y2="80" stroke="#f9a8d4" stroke-width="2"/><line x1="115" y1="35" x2="115" y2="80" stroke="#f9a8d4" stroke-width="2"/></svg>' },
+      { id: 'silla_gold', name: 'Silla Tiffany Dorada', cat: 'mobiliario', price: 12, size: 75, svg: '<svg viewBox="0 0 80 100" class="w-full h-full"><rect x="20" y="15" width="40" height="42" rx="4" fill="none" stroke="#d97706" stroke-width="4"/><line x1="30" y1="15" x2="30" y2="57" stroke="#d97706" stroke-width="2"/><line x1="40" y1="15" x2="40" y2="57" stroke="#d97706" stroke-width="2"/><line x1="50" y1="15" x2="50" y2="57" stroke="#d97706" stroke-width="2"/><rect x="18" y="55" width="44" height="8" rx="2" fill="#fef3c7" stroke="#b45309"/><line x1="22" y1="63" x2="20" y2="92" stroke="#d97706" stroke-width="4"/><line x1="58" y1="63" x2="60" y2="92" stroke="#d97706" stroke-width="4"/></svg>' },
+      { id: 'arreglo_floral', name: 'Arreglo Floral', cat: 'flores', price: 65, size: 95, svg: '<svg viewBox="0 0 100 80" class="w-full h-full"><circle cx="30" cy="48" r="16" fill="#22c55e"/><circle cx="70" cy="48" r="16" fill="#16a34a"/><circle cx="50" cy="36" r="18" fill="#15803d"/><circle cx="36" cy="38" r="11" fill="#fb7185"/><circle cx="52" cy="28" r="12" fill="#fff1f2"/><circle cx="66" cy="40" r="10" fill="#f43f5e"/><circle cx="50" cy="46" r="10" fill="#fde047"/></svg>' },
+      { id: 'guirnalda_luces', name: 'Cortina de Luces', cat: 'luces', price: 55, size: 170, svg: '<svg viewBox="0 0 140 80" class="w-full h-full"><path d="M5,12 Q70,38 135,12" fill="none" stroke="#44403c" stroke-width="2"/><circle cx="20" cy="18" r="5" fill="#fef08a"/><circle cx="45" cy="25" r="5" fill="#fef08a"/><circle cx="70" cy="27" r="5" fill="#fef08a"/><circle cx="95" cy="25" r="5" fill="#fef08a"/><circle cx="120" cy="18" r="5" fill="#fef08a"/></svg>' },
+      { id: 'pastel', name: 'Torta de Celebración', cat: 'detalles', price: 85, size: 70, svg: '<svg viewBox="0 0 90 90" class="w-full h-full"><rect x="15" y="55" width="60" height="25" rx="3" fill="#fff" stroke="#f472b6" stroke-width="2"/><rect x="24" y="34" width="42" height="21" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/><rect x="34" y="18" width="22" height="16" rx="2" fill="#fff" stroke="#fbbf24" stroke-width="2"/><circle cx="45" cy="12" r="4" fill="#ef4444"/></svg>' },
+      { id: 'letrero_neon', name: 'Letrero Happy Bday', cat: 'detalles', price: 45, size: 110, svg: '<svg viewBox="0 0 140 50" class="w-full h-full"><rect x="5" y="5" width="130" height="40" rx="8" fill="#fdf2f8" fill-opacity="0.7" stroke="#ec4899" stroke-width="2"/><text x="70" y="31" text-anchor="middle" font-family="Playfair Display, serif" font-size="16" font-weight="bold" fill="#db2777">Happy Birthday</text></svg>' }
+    ];
+
+    let items = [];
+    let selectedId = null;
+    let nextZ = 10;
+    let currentCategory = 'todos';
+
+    function init() {
+      changeScene('salon');
+      renderCatalog();
+      loadTemplate('glam');
+    }
+
+    function changeScene(scene) {
+      document.getElementById('stage').style.backgroundImage = SCENES[scene];
+    }
+
+    function uploadCustomBg(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('stage').style.backgroundImage = "url('" + e.target.result + "')";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function changeTheme(theme) {
+      const t = THEMES[theme];
+      document.getElementById('stage').style.filter = t.filter;
+      document.getElementById('stageOverlay').style.background = t.overlay;
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(function(btn) {
+        btn.className = btn.dataset.cat === cat
+          ? 'cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-800 text-white'
+          : 'cat-tab px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600';
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const filtered = currentCategory === 'todos' ? CATALOG : CATALOG.filter(function(i) { return i.cat === currentCategory; });
+      grid.innerHTML = filtered.map(function(item) {
+        return '<button onclick="addItem(\'' + item.id + '\')" class="p-2 rounded-xl border border-stone-200 hover:border-rose-400 hover:bg-rose-50/40 transition flex flex-col items-center text-center gap-1">' +
+          '<div class="w-14 h-14 flex items-center justify-center">' + item.svg + '</div>' +
+          '<span class="text-[11px] font-medium text-stone-700 leading-tight">' + item.name + '</span>' +
+          '<span class="text-[10px] font-semibold text-rose-600">$' + item.price + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    function addItem(catalogId, x, y, scale) {
+      if (x === undefined) x = null;
+      if (y === undefined) y = null;
+      if (scale === undefined) scale = 1;
+      const template = CATALOG.find(function(i) { return i.id === catalogId; });
+      if (!template) return;
+      const stage = document.getElementById('stage');
+      const id = 'el_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      const item = {
+        id: id, catalogId: template.id, name: template.name, price: template.price,
+        svg: template.svg, size: template.size,
+        x: x !== null ? x : stage.clientWidth / 2 - (template.size * scale) / 2,
+        y: y !== null ? y : stage.clientHeight / 2 - (template.size * scale) / 2,
+        scale: scale, rotate: 0, z: nextZ++
+      };
+      items.push(item);
+      renderItem(item);
+      selectItem(item.id);
+      updateTotals();
+    }
+
+    function renderItem(item) {
+      const stage = document.getElementById('stage');
+      const el = document.createElement('div');
+      el.id = item.id;
+      el.className = 'deco-item';
+      el.style.width = item.size + 'px';
+      el.style.height = item.size + 'px';
+      el.style.left = item.x + 'px';
+      el.style.top = item.y + 'px';
+      el.style.zIndex = item.z;
+      el.style.transform = 'scale(' + item.scale + ') rotate(' + item.rotate + 'deg)';
+      el.innerHTML = item.svg;
+      el.addEventListener('pointerdown', function(e) {
+        e.stopPropagation();
+        selectItem(item.id);
+        const startX = e.clientX, startY = e.clientY, origX = item.x, origY = item.y;
+        function onMove(ev) {
+          item.x = origX + (ev.clientX - startX);
+          item.y = origY + (ev.clientY - startY);
+          el.style.left = item.x + 'px';
+          el.style.top = item.y + 'px';
+        }
+        function onUp() {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+        }
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      });
+      stage.appendChild(el);
+    }
+
+    function selectItem(id) {
+      selectedId = id;
+      document.querySelectorAll('.deco-item').forEach(function(el) { el.classList.remove('selected'); });
+      const el = document.getElementById(id);
+      if (el) el.classList.add('selected');
+      const item = items.find(function(i) { return i.id === id; });
+      const toolbar = document.getElementById('itemToolbar');
+      if (item) {
+        document.getElementById('selectedLabel').textContent = item.name + ' ($' + item.price + ')';
+        toolbar.classList.remove('opacity-50', 'pointer-events-none');
+      }
+    }
+
+    function deselectAll(e) {
+      if (e.target.id === 'stage') {
+        selectedId = null;
+        document.querySelectorAll('.deco-item').forEach(function(el) { el.classList.remove('selected'); });
+        document.getElementById('selectedLabel').textContent = 'Selecciona un elemento en el lienzo';
+        document.getElementById('itemToolbar').classList.add('opacity-50', 'pointer-events-none');
+      }
+    }
+
+    function scaleSelected(factor) {
+      const item = items.find(function(i) { return i.id === selectedId; });
+      if (!item) return;
+      item.scale = Math.max(0.3, Math.min(3, item.scale * factor));
+      document.getElementById(item.id).style.transform = 'scale(' + item.scale + ') rotate(' + item.rotate + 'deg)';
+    }
+
+    function rotateSelected(deg) {
+      const item = items.find(function(i) { return i.id === selectedId; });
+      if (!item) return;
+      item.rotate += deg;
+      document.getElementById(item.id).style.transform = 'scale(' + item.scale + ') rotate(' + item.rotate + 'deg)';
+    }
+
+    function layerSelected(dir) {
+      const item = items.find(function(i) { return i.id === selectedId; });
+      if (!item) return;
+      item.z = dir > 0 ? nextZ++ : Math.max(1, item.z - 5);
+      document.getElementById(item.id).style.zIndex = item.z;
+    }
+
+    function duplicateSelected() {
+      const item = items.find(function(i) { return i.id === selectedId; });
+      if (!item) return;
+      addItem(item.catalogId, item.x + 25, item.y + 25, item.scale);
+    }
+
+    function deleteSelected() {
+      if (!selectedId) return;
+      const el = document.getElementById(selectedId);
+      if (el) el.remove();
+      items = items.filter(function(i) { return i.id !== selectedId; });
+      selectedId = null;
+      document.getElementById('selectedLabel').textContent = 'Selecciona un elemento en el lienzo';
+      document.getElementById('itemToolbar').classList.add('opacity-50', 'pointer-events-none');
+      updateTotals();
+    }
+
+    function clearCanvas() {
+      items.forEach(function(i) {
+        const el = document.getElementById(i.id);
+        if (el) el.remove();
+      });
+      items = [];
+      selectedId = null;
+      updateTotals();
+    }
+
+    function loadTemplate(name) {
+      clearCanvas();
+      const stage = document.getElementById('stage');
+      const cx = stage.clientWidth / 2;
+      if (name === 'glam') {
+        changeScene('salon');
+        changeTheme('romantico');
+        document.getElementById('sceneSelect').value = 'salon';
+        document.getElementById('themeSelect').value = 'romantico';
+        addItem('panel_fondo', cx - 85, 80, 1.15);
+        addItem('arco_globos', cx - 105, 65, 1.25);
+        addItem('letrero_neon', cx - 55, 120, 1);
+        addItem('pedestal_rosa', cx - 95, 220, 1.1);
+        addItem('pedestal_blanco', cx - 10, 210, 1.25);
+        addItem('pastel', cx - 5, 155, 0.9);
+        addItem('arreglo_floral', cx + 45, 235, 0.95);
+      } else if (name === 'boda') {
+        changeScene('jardin');
+        changeTheme('calido');
+        document.getElementById('sceneSelect').value = 'jardin';
+        document.getElementById('themeSelect').value = 'calido';
+        addItem('arco_dorado', cx - 85, 85, 1.3);
+        addItem('arreglo_floral', cx - 105, 95, 1);
+        addItem('arreglo_floral', cx + 15, 220, 1);
+        addItem('silla_gold', cx - 155, 235, 1);
+        addItem('silla_gold', cx + 80, 235, 1);
+      } else if (name === 'playa') {
+        changeScene('playa');
+        changeTheme('calido');
+        document.getElementById('sceneSelect').value = 'playa';
+        document.getElementById('themeSelect').value = 'calido';
+        addItem('guirnalda_luces', cx - 85, 35, 1.4);
+        addItem('arco_dorado', cx - 80, 100, 1.15);
+        addItem('mesa_dulces', cx - 75, 215, 1.1);
+        addItem('arreglo_floral', cx - 125, 235, 0.9);
+      }
+      deselectAll({ target: { id: 'stage' } });
+    }
+
+    function updateTotals() {
+      const total = items.reduce(function(sum, i) { return sum + i.price; }, 0);
+      document.getElementById('headerTotal').textContent = '$' + total;
+    }
+
+    function openBudgetModal() {
+      const list = document.getElementById('budgetList');
+      const grouped = {};
+      items.forEach(function(i) {
+        if (!grouped[i.name]) grouped[i.name] = { qty: 0, price: i.price };
+        grouped[i.name].qty++;
+      });
+      const entries = Object.entries(grouped);
+      let total = 0;
+      let waText = 'Hola Nela Decors, quiero cotizar la siguiente decoración de mi evento:%0A%0A';
+      if (entries.length === 0) {
+        list.innerHTML = '<p class="text-stone-500 text-center py-4">Aún no has agregado elementos al escenario.</p>';
+        waText = 'Hola Nela Decors, quiero cotizar una decoración para mi evento.';
+      } else {
+        list.innerHTML = entries.map(function(entry) {
+          const name = entry[0], data = entry[1], sub = data.qty * data.price;
+          total += sub;
+          waText += '• ' + data.qty + 'x ' + encodeURIComponent(name) + ' — $' + sub + '%0A';
+          return '<div class="flex justify-between items-center py-1.5 border-b border-stone-100">' +
+            '<span class="text-stone-700">' + data.qty + 'x ' + name + '</span>' +
+            '<span class="font-semibold text-stone-800">$' + sub + '</span>' +
+          '</div>';
+        }).join('');
+        waText += '%0ATotal estimado: $' + total;
+      }
+      document.getElementById('modalTotal').textContent = '$' + total;
+      document.getElementById('whatsappBtn').href = 'https://wa.me/19412251986?text=' + waText;
+      const modal = document.getElementById('budgetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBudgetModal() {
+      const modal = document.getElementById('budgetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportPNG() {
+      deselectAll({ target: { id: 'stage' } });
+      html2canvas(document.getElementById('stage'), { useCORS: true, scale: 2 }).then(function(canvas) {
+        const link = document.createElement('a');
+        link.download = 'NelaDecors-Simulacion.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
