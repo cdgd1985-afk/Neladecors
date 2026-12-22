@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nela Decors — Studio de Diseño &amp; Cotización</title>
+  <title>Nela Decors — Decoración de Eventos &amp; Diseño Personalizado</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,30 +11,35 @@
     :root {
       --gold: #b8925a;
       --gold-light: #e7d5b9;
-      --cream: #f8f5f0;
+      --cream: #faf7f2;
       --charcoal: #1e1b18;
     }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top left, #fdfbf7 0%, #f3eee7 100%);
+      background: var(--cream);
       color: var(--charcoal);
       overflow-x: hidden;
     }
     .font-serif-lux { font-family: 'Cormorant Garamond', serif; }
+    .hero-bg {
+      background: radial-gradient(circle at 80% 20%, rgba(197, 160, 101, 0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(232, 180, 188, 0.18) 0%, transparent 45%),
+                  linear-gradient(135deg, #1b1815 0%, #2a241e 100%);
+    }
     .glass-card {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(184, 146, 90, 0.18);
-      box-shadow: 0 10px 30px rgba(30, 27, 24, 0.05);
+      border: 1px solid rgba(184, 146, 90, 0.2);
+      box-shadow: 0 12px 32px rgba(30, 27, 24, 0.05);
     }
     .canvas-container {
       position: relative;
       width: 100%;
-      height: 540px;
+      height: 520px;
       overflow: hidden;
       border-radius: 20px;
       box-shadow: 0 20px 50px rgba(30, 27, 24, 0.14);
-      border: 1px solid rgba(184, 146, 90, 0.25);
+      border: 1px solid rgba(184, 146, 90, 0.28);
       touch-action: none;
       background-size: cover;
       background-position: center;
@@ -72,13 +77,13 @@
     .btn-gold {
       background: linear-gradient(135deg, #c5a065 0%, #a67c3e 100%);
       color: #fff;
-      box-shadow: 0 6px 18px rgba(166, 124, 62, 0.28);
+      box-shadow: 0 8px 22px rgba(166, 124, 62, 0.28);
     }
     .btn-gold:hover { opacity: 0.95; transform: translateY(-1px); }
     .catalog-scroll::-webkit-scrollbar { width: 5px; }
     .catalog-scroll::-webkit-scrollbar-thumb { background: #d9cbb8; border-radius: 99px; }
     @media (max-width: 768px) {
-      .canvas-container { height: 390px; }
+      .canvas-container { height: 380px; }
     }
     @media print {
       .no-print { display: none !important; }
@@ -88,141 +93,222 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-stone-200/80 px-4 sm:px-6 py-3 no-print">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-full border border-[#c5a065]/50 bg-[#1e1b18] flex items-center justify-center text-[#e7d5b9] font-serif-lux font-bold text-2xl shadow-md">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 px-4 sm:px-8 py-3.5 no-print">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border border-[#c5a065]/60 bg-[#1e1b18] flex items-center justify-center text-[#e7d5b9] font-serif-lux font-bold text-2xl">
           N
         </div>
         <div>
-          <h1 class="font-serif-lux text-2xl sm:text-3xl font-bold tracking-wide text-[#1e1b18] leading-none">Nela Decors</h1>
-          <p class="text-[11px] uppercase tracking-[0.22em] text-[#9b7b4c] font-semibold mt-0.5">Event Design Studio</p>
+          <span class="font-serif-lux text-2xl font-bold tracking-wide text-[#1e1b18] leading-none block">Nela Decors</span>
+          <span class="text-[9px] uppercase tracking-[0.24em] text-[#9b7b4c] font-semibold block mt-0.5">Event Design Studio</span>
         </div>
-      </div>
+      </a>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openBudgetModal()" class="btn-gold px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-2.5">
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.15em] font-semibold text-stone-600">
+        <a href="#servicios" class="hover:text-[#9b7b4c] transition">Servicios</a>
+        <a href="#simulador" class="hover:text-[#9b7b4c] transition">Simulador</a>
+        <a href="#como-funciona" class="hover:text-[#9b7b4c] transition">Cómo Funciona</a>
+        <a href="#contacto" class="hover:text-[#9b7b4c] transition">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openBudgetModal()" class="btn-gold px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold transition flex items-center gap-2">
           <span>Cotización</span>
-          <span id="headerTotal" class="bg-black/20 px-2.5 py-0.5 rounded-full text-xs font-bold">$0</span>
-        </button>
-        <button onclick="exportPNG()" class="px-4 py-2.5 rounded-full bg-[#1e1b18] text-white text-xs font-semibold hover:bg-stone-800 transition shadow-sm">
-          Descargar Diseño
-        </button>
-        <button onclick="clearCanvas()" class="px-3.5 py-2.5 rounded-full border border-stone-300 text-stone-600 text-xs font-medium hover:bg-stone-100 transition">
-          Limpiar
+          <span id="headerTotal" class="bg-black/20 px-2 py-0.5 rounded-full text-[11px] font-bold">$0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 no-print">
-
-    <!-- Sidebar Library -->
-    <aside class="lg:col-span-4 xl:col-span-3 glass-card rounded-2xl p-4 flex flex-col max-h-[730px]">
-      <div class="flex items-center justify-between mb-2">
-        <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500">Ambientes Sugeridos</h2>
+  <!-- Hero Section -->
+  <section id="inicio" class="hero-bg text-white py-20 sm:py-28 px-4 sm:px-8 no-print">
+    <div class="max-w-6xl mx-auto text-center">
+      <p class="text-[11px] uppercase tracking-[0.3em] text-[#e7d5b9] font-semibold mb-4">Sarasota, Florida &amp; Alrededores</p>
+      <h1 class="font-serif-lux text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+        Transformamos tus celebraciones en <span class="italic text-[#e7d5b9]">momentos inolvidables</span>
+      </h1>
+      <p class="text-sm sm:text-base text-stone-300 max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+        Arcos orgánicos de globos, backdrops personalizados, mobiliario elegante y detalles únicos para bodas, 15 años, cumpleaños y eventos especiales.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#simulador" class="btn-gold px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition">
+          ✨ Diseñar mi Decoración
+        </a>
+        <a href="https://wa.me/19412251986" target="_blank" class="px-7 py-3.5 rounded-full border border-white/30 hover:border-[#e7d5b9] hover:text-[#e7d5b9] text-xs sm:text-sm font-semibold uppercase tracking-wider transition">
+          WhatsApp: 941-225-1986
+        </a>
       </div>
-      <div class="grid grid-cols-1 gap-1.5 mb-4">
-        <button onclick="loadTemplate('glam')" class="text-left px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-[#f7f1e7] border border-stone-200/80 hover:border-[#c5a065]/50 text-stone-800 text-xs font-semibold transition flex items-center justify-between">
-          <span>👑 Gala / 15 Años Glam</span>
-          <span class="text-[#9b7b4c] text-[10px]">Cargar</span>
-        </button>
-        <button onclick="loadTemplate('boda')" class="text-left px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-[#f7f1e7] border border-stone-200/80 hover:border-[#c5a065]/50 text-stone-800 text-xs font-semibold transition flex items-center justify-between">
-          <span>🌿 Boda en Jardín</span>
-          <span class="text-[#9b7b4c] text-[10px]">Cargar</span>
-        </button>
-        <button onclick="loadTemplate('playa')" class="text-left px-3.5 py-2.5 rounded-xl bg-stone-50 hover:bg-[#f7f1e7] border border-stone-200/80 hover:border-[#c5a065]/50 text-stone-800 text-xs font-semibold transition flex items-center justify-between">
-          <span>🌅 Sunset en la Playa</span>
-          <span class="text-[#9b7b4c] text-[10px]">Cargar</span>
-        </button>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="servicios" class="py-16 sm:py-20 px-4 sm:px-8 max-w-7xl mx-auto w-full no-print">
+    <div class="text-center mb-12">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#9b7b4c] font-bold mb-2">Nuestros Servicios</p>
+      <h2 class="font-serif-lux text-3xl sm:text-5xl font-bold text-[#1e1b18]">Especialistas en Detalles</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-7 text-center hover:-translate-y-1 transition">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#f7f1e7] border border-[#e7d5b9] flex items-center justify-center text-2xl">🎈</div>
+        <h3 class="font-serif-lux text-2xl font-bold mb-2">Arcos &amp; Globos</h3>
+        <p class="text-xs text-stone-500 leading-relaxed">Diseños orgánicos a medida, guirnaldas de globos, paneles redondos y estructuras doradas adaptadas a la paleta de tu evento.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-7 text-center hover:-translate-y-1 transition">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#f7f1e7] border border-[#e7d5b9] flex items-center justify-center text-2xl">👑</div>
+        <h3 class="font-serif-lux text-2xl font-bold mb-2">15 Años &amp; Bodas</h3>
+        <p class="text-xs text-stone-500 leading-relaxed">Montajes completos con pedestales cilíndricos, mesas de dulces, arreglos florales, iluminación cálida y letreros neón.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-7 text-center hover:-translate-y-1 transition">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#f7f1e7] border border-[#e7d5b9] flex items-center justify-center text-2xl">🎁</div>
+        <h3 class="font-serif-lux text-2xl font-bold mb-2">Papelería &amp; Tortas</h3>
+        <p class="text-xs text-stone-500 leading-relaxed">Detalles personalizados, recuerdos, papelería creativa y coordinación estética con la mesa principal y torta de celebración.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Simulator Section -->
+  <section id="simulador" class="py-12 sm:py-16 px-4 sm:px-8 bg-white/70 border-y border-stone-200/80 no-print">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#9b7b4c] font-bold mb-2">Herramienta Interactiva</p>
+        <h2 class="font-serif-lux text-3xl sm:text-5xl font-bold text-[#1e1b18] mb-2">Simulador &amp; Cotizador</h2>
+        <p class="text-xs sm:text-sm text-stone-500 max-w-xl mx-auto">Arma tu escenario, sube una foto real de tu salón o elementos PNG y obtén tu presupuesto estimado al instante.</p>
       </div>
 
-      <!-- Botón para subir fotos reales PNG -->
-      <div class="mb-4 pb-4 border-b border-stone-200/80">
-        <label class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#1e1b18] hover:bg-stone-800 text-[#e7d5b9] text-xs font-semibold cursor-pointer shadow-sm transition">
-          <span>📸 Subir arco o foto PNG</span>
-          <input type="file" accept="image/*" class="hidden" onchange="uploadCustomElement(event)" />
-        </label>
-        <p class="text-[10px] text-stone-400 text-center mt-1.5">Ideal con fondo transparente (PNG)</p>
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Sidebar Library -->
+        <aside class="lg:col-span-4 xl:col-span-3 glass-card rounded-2xl p-4 flex flex-col max-h-[700px]">
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2">Ambientes Sugeridos</h3>
+          <div class="grid grid-cols-1 gap-1.5 mb-4">
+            <button onclick="loadTemplate('glam')" class="text-left px-3 py-2.5 rounded-xl bg-stone-50 hover:bg-[#f7f1e7] border border-stone-200/80 hover:border-[#c5a065]/50 text-stone-800 text-xs font-semibold transition flex items-center justify-between">
+              <span>👑 Gala / 15 Años Glam</span>
+              <span class="text-[#9b7b4c] text-[10px]">Cargar</span>
+            </button>
+            <button onclick="loadTemplate('boda')" class="text-left px-3 py-2.5 rounded-xl bg-stone-50 hover:bg-[#f7f1e7] border border-stone-200/80 hover:border-[#c5a065]/50 text-stone-800 text-xs font-semibold transition flex items-center justify-between">
+              <span>🌿 Boda en Jardín</span>
+              <span class="text-[#9b7b4c] text-[10px]">Cargar</span>
+            </button>
+            <button onclick="loadTemplate('playa')" class="text-left px-3 py-2.5 rounded-xl bg-stone-50 hover:bg-[#f7f1e7] border border-stone-200/80 hover:border-[#c5a065]/50 text-stone-800 text-xs font-semibold transition flex items-center justify-between">
+              <span>🌅 Sunset en la Playa</span>
+              <span class="text-[#9b7b4c] text-[10px]">Cargar</span>
+            </button>
+          </div>
 
-      <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2">Catálogo</h2>
-      <div class="flex flex-wrap gap-1.5 mb-3" id="categoryTabs">
-        <button onclick="filterCategory('todos')" data-cat="todos" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1e1b18] text-white transition">Todos</button>
-        <button onclick="filterCategory('arcos')" data-cat="arcos" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Arcos</button>
-        <button onclick="filterCategory('mobiliario')" data-cat="mobiliario" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Mobiliario</button>
-        <button onclick="filterCategory('flores')" data-cat="flores" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Flores</button>
-        <button onclick="filterCategory('luces')" data-cat="luces" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Luces</button>
-        <button onclick="filterCategory('detalles')" data-cat="detalles" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Detalles</button>
-      </div>
+          <div class="mb-4 pb-4 border-b border-stone-200/80">
+            <label class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#1e1b18] hover:bg-stone-800 text-[#e7d5b9] text-xs font-semibold cursor-pointer shadow-sm transition">
+              <span>📸 Subir arco o foto PNG</span>
+              <input type="file" accept="image/*" class="hidden" onchange="uploadCustomElement(event)" />
+            </label>
+          </div>
 
-      <div id="catalogGrid" class="catalog-scroll grid grid-cols-2 gap-2.5 overflow-y-auto pr-1 flex-1"></div>
-    </aside>
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2">Catálogo</h3>
+          <div class="flex flex-wrap gap-1.5 mb-3" id="categoryTabs">
+            <button onclick="filterCategory('todos')" data-cat="todos" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1e1b18] text-white">Todos</button>
+            <button onclick="filterCategory('arcos')" data-cat="arcos" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600">Arcos</button>
+            <button onclick="filterCategory('mobiliario')" data-cat="mobiliario" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600">Mobiliario</button>
+            <button onclick="filterCategory('flores')" data-cat="flores" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600">Flores</button>
+            <button onclick="filterCategory('luces')" data-cat="luces" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600">Luces</button>
+            <button onclick="filterCategory('detalles')" data-cat="detalles" class="cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600">Detalles</button>
+          </div>
 
-    <!-- Canvas Area -->
-    <section class="lg:col-span-8 xl:col-span-9 flex flex-col gap-3.5">
-      <!-- Scene & Lighting Bar -->
-      <div class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="text-[11px] uppercase tracking-wider font-bold text-stone-500">Escenario</span>
-          <select id="sceneSelect" onchange="changeScene(this.value)" class="text-xs font-medium border border-stone-200 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#c5a065]">
-            <option value="salon">Salón Elegante</option>
-            <option value="jardin">Jardín al Aire Libre</option>
-            <option value="playa">Playa al Atardecer</option>
-            <option value="terraza">Terraza Nocturna</option>
-          </select>
-          <label class="text-xs px-3 py-1.5 rounded-lg bg-[#f7f1e7] hover:bg-[#efe5d4] text-[#7a5d32] font-semibold cursor-pointer transition border border-[#e7d5b9]">
-            📁 Foto del lugar
-            <input type="file" accept="image/*" class="hidden" onchange="uploadCustomBg(event)" />
-          </label>
+          <div id="catalogGrid" class="catalog-scroll grid grid-cols-2 gap-2.5 overflow-y-auto pr-1 flex-1"></div>
+        </aside>
+
+        <!-- Canvas Area -->
+        <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-3.5">
+          <div class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-[11px] uppercase tracking-wider font-bold text-stone-500">Escenario</span>
+              <select id="sceneSelect" onchange="changeScene(this.value)" class="text-xs font-medium border border-stone-200 rounded-lg px-2.5 py-1.5 bg-white">
+                <option value="salon">Salón Elegante</option>
+                <option value="jardin">Jardín al Aire Libre</option>
+                <option value="playa">Playa al Atardecer</option>
+                <option value="terraza">Terraza Nocturna</option>
+              </select>
+              <label class="text-xs px-3 py-1.5 rounded-lg bg-[#f7f1e7] hover:bg-[#efe5d4] text-[#7a5d32] font-semibold cursor-pointer border border-[#e7d5b9]">
+                📁 Foto del lugar
+                <input type="file" accept="image/*" class="hidden" onchange="uploadCustomBg(event)" />
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="themeSelect" onchange="changeTheme(this.value)" class="text-xs font-medium border border-stone-200 rounded-lg px-2.5 py-1.5 bg-white">
+                <option value="natural">Luz Natural</option>
+                <option value="calido">Dorado Cálido</option>
+                <option value="romantico">Romántico</option>
+                <option value="noche">Gala Nocturna</option>
+              </select>
+              <button onclick="exportPNG()" class="px-3.5 py-1.5 rounded-lg bg-[#1e1b18] text-white text-xs font-semibold hover:bg-stone-800">📷 Guardar</button>
+              <button onclick="clearCanvas()" class="px-3 py-1.5 rounded-lg border border-stone-300 text-stone-600 text-xs font-medium hover:bg-stone-100">Limpiar</button>
+            </div>
+          </div>
+
+          <div id="stage" class="canvas-container" onclick="deselectAll(event)">
+            <div id="stageOverlay" class="canvas-overlay"></div>
+            <div id="watermark" class="absolute bottom-3 right-4 px-3 py-1 rounded-full bg-black/35 backdrop-blur-sm text-[11px] tracking-wide font-medium text-white/95 pointer-events-none">
+              Nela Decors · 941-225-1986 · neladecors.com
+            </div>
+          </div>
+
+          <div id="itemToolbar" class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 opacity-50 pointer-events-none transition">
+            <div class="text-xs font-semibold text-stone-800 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#c5a065]"></span>
+              <span id="selectedLabel">Toca un elemento para editarlo</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="scaleSelected(1.15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold">+ Tamaño</button>
+              <button onclick="scaleSelected(0.85)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold">− Tamaño</button>
+              <button onclick="rotateSelected(-15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold">↺</button>
+              <button onclick="rotateSelected(15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold">↻</button>
+              <button onclick="layerSelected(1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold">⬆ Frente</button>
+              <button onclick="layerSelected(-1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold">⬇ Atrás</button>
+              <button onclick="duplicateSelected()" class="px-2.5 py-1.5 rounded-lg bg-[#f7f1e7] hover:bg-[#efe5d4] text-[#7a5d32] text-xs font-semibold">Duplicar</button>
+              <button onclick="deleteSelected()" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">Eliminar</button>
+            </div>
+          </div>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="text-[11px] uppercase tracking-wider font-bold text-stone-500">Iluminación</span>
-          <select id="themeSelect" onchange="changeTheme(this.value)" class="text-xs font-medium border border-stone-200 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-[#c5a065]">
-            <option value="natural">Luz Natural</option>
-            <option value="calido">Dorado Cálido</option>
-            <option value="romantico">Romántico</option>
-            <option value="noche">Gala Nocturna</option>
-          </select>
-        </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Canvas Stage -->
-      <div id="stage" class="canvas-container" onclick="deselectAll(event)">
-        <div id="stageOverlay" class="canvas-overlay"></div>
-        <div id="watermark" class="absolute bottom-3 right-4 px-3 py-1 rounded-full bg-black/35 backdrop-blur-sm text-[11px] tracking-wide font-medium text-white/95 pointer-events-none">
-          Nela Decors · 941-225-1986 · neladecors.com
-        </div>
+  <!-- How It Works -->
+  <section id="como-funciona" class="py-16 px-4 sm:px-8 max-w-6xl mx-auto w-full no-print">
+    <div class="text-center mb-12">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#9b7b4c] font-bold mb-2">Proceso Simple</p>
+      <h2 class="font-serif-lux text-3xl sm:text-5xl font-bold text-[#1e1b18]">¿Cómo Reservar?</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+      <div>
+        <div class="font-serif-lux text-5xl font-bold text-[#c5a065]/50 mb-2">01</div>
+        <h3 class="font-semibold text-base mb-1">Diseña tu idea</h3>
+        <p class="text-xs text-stone-500">Elige una plantilla o arma tu decoración en nuestro simulador interactivo.</p>
       </div>
-
-      <!-- Selected Item Toolbar -->
-      <div id="itemToolbar" class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 opacity-50 pointer-events-none transition">
-        <div class="text-xs font-semibold text-stone-800 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#c5a065]"></span>
-          <span id="selectedLabel">Toca un elemento para editarlo</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="scaleSelected(1.15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">+ Tamaño</button>
-          <button onclick="scaleSelected(0.85)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">− Tamaño</button>
-          <button onclick="rotateSelected(-15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">↺</button>
-          <button onclick="rotateSelected(15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">↻</button>
-          <button onclick="layerSelected(1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">⬆ Frente</button>
-          <button onclick="layerSelected(-1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700">⬇ Atrás</button>
-          <button onclick="duplicateSelected()" class="px-2.5 py-1.5 rounded-lg bg-[#f7f1e7] hover:bg-[#efe5d4] text-[#7a5d32] text-xs font-semibold">Duplicar</button>
-          <button onclick="deleteSelected()" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">Eliminar</button>
-        </div>
+      <div>
+        <div class="font-serif-lux text-5xl font-bold text-[#c5a065]/50 mb-2">02</div>
+        <h3 class="font-semibold text-base mb-1">Envía tu cotización</h3>
+        <p class="text-xs text-stone-500">Presiona <strong>Cotización</strong> y envíanos tu lista directamente por WhatsApp.</p>
       </div>
-    </section>
-  </main>
+      <div>
+        <div class="font-serif-lux text-5xl font-bold text-[#c5a065]/50 mb-2">03</div>
+        <h3 class="font-semibold text-base mb-1">¡Celebra sin estrés!</h3>
+        <p class="text-xs text-stone-500">Confirmamos colores, fecha y montaje para hacer realidad tu evento.</p>
+      </div>
+    </div>
+  </section>
 
-  <!-- Footer -->
-  <footer class="bg-white/80 border-t border-stone-200/80 py-3.5 px-4 text-center text-xs text-stone-500 no-print">
-    <span class="font-serif-lux text-base font-bold text-stone-800 mr-1">Nela Decors</span> ·
-    Tel/WhatsApp: <a href="https://wa.me/19412251986" target="_blank" class="text-[#9b7b4c] font-semibold hover:underline">941-225-1986</a> ·
-    <a href="https://neladecors.com" target="_blank" class="hover:underline">neladecors.com</a>
+  <!-- Contact Footer -->
+  <footer id="contacto" class="bg-[#1e1b18] text-stone-300 py-12 px-4 sm:px-8 no-print">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <h3 class="font-serif-lux text-3xl font-bold text-white">Nela Decors</h3>
+        <p class="text-xs text-[#e7d5b9] uppercase tracking-[0.2em] mt-1">Event Design Studio · Sarasota, FL</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+        <a href="https://wa.me/19412251986" target="_blank" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">💬 WhatsApp: 941-225-1986</a>
+        <a href="https://neladecors.com" target="_blank" class="px-5 py-2.5 rounded-full border border-stone-600 hover:border-[#e7d5b9] hover:text-[#e7d5b9] font-semibold transition">🌐 neladecors.com</a>
+      </div>
+    </div>
   </footer>
 
   <!-- Budget Modal -->
@@ -246,8 +332,8 @@
         </p>
       </div>
       <div class="px-6 py-4 bg-[#f8f5f0] border-t border-stone-200 flex flex-wrap gap-2.5 justify-end no-print">
-        <button onclick="window.print()" class="px-4 py-2.5 rounded-full border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-white transition">🖨️ Imprimir / PDF</button>
-        <a id="whatsappBtn" href="https://wa.me/19412251986" target="_blank" class="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-2 shadow-md transition">
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-full border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-white">🖨️ Imprimir / PDF</button>
+        <a id="whatsappBtn" href="https://wa.me/19412251986" target="_blank" class="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-2 shadow-md">
           <span>💬 Enviar por WhatsApp</span>
         </a>
       </div>
@@ -338,8 +424,8 @@
       currentCategory = cat;
       document.querySelectorAll('.cat-tab').forEach(function(btn) {
         btn.className = btn.dataset.cat === cat
-          ? 'cat-tab px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1e1b18] text-white transition'
-          : 'cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition';
+          ? 'cat-tab px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1e1b18] text-white'
+          : 'cat-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600';
       });
       renderCatalog();
     }
