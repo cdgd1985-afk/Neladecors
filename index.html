@@ -149,4 +149,10 @@
         <div class="text-xs font-semibold text-stone-700" id="selectedLabel">Selecciona un elemento en el lienzo</div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button onclick="scaleSelected(1.15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">+ Tamaño</button>
-          <button onclick="scaleSelected(0.85)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium
+          <button onclick="scaleSelected(0.85)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">− Tamaño</button>
+          <button onclick="rotateSelected(-15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">↺ Rotar</button>
+          <button onclick="rotateSelected(15)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">↻ Rotar</button>
+          <button onclick="layerSelected(1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">⬆ Frente</button>
+          <button onclick="layerSelected(-1)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium">⬇ Atrás</button>
+          <button onclick="duplicateSelected()" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-medium">Duplicar</button>
+          <button onclick="deleteSelected()" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700
